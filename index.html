@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bay Restoration LLC | Roofing, Remodeling, Siding, Decks, Asphalt</title>
+  <meta name="description" content="Bay Restoration LLC helps homeowners with roofing, asphalt paving, decks, siding, home additions, window replacement, bathroom remodeling, and kitchen remodeling across Milford and nearby Connecticut areas." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a33;
+      --card2:#101f3d;
+      --text:#e9eefc;
+      --muted:#b8c4e6;
+      --accent:#7dd3fc;
+      --accent2:#a78bfa;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 16px 44px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius2:26px;
+      --max:1120px;
+      --focus: 0 0 0 4px rgba(125,211,252,.25);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(167,139,250,.22), transparent 60%),
+        radial-gradient(900px 600px at 85% 0%, rgba(125,211,252,.20), transparent 55%),
+        radial-gradient(900px 600px at 50% 110%, rgba(125,211,252,.10), transparent 60%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      line-height:1.55;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(7,11,20,.70);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:750;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .badge{
+      width:38px; height:38px; border-radius:12px;
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(255,255,255,.30), transparent 60%),
+        linear-gradient(135deg, rgba(125,211,252,.95), rgba(167,139,250,.95));
+      box-shadow: 0 10px 26px rgba(125,211,252,.20);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .navlinks{
+      display:flex; gap:14px; flex-wrap:wrap;
+      justify-content:flex-end;
+      font-size:14px;
+      color:var(--muted);
+    }
+    .navlinks a{color:var(--muted)}
+    .navlinks a:hover{color:var(--text); text-decoration:none}
+    .ctaSmall{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(16,31,61,.60);
+      box-shadow: 0 10px 26px rgba(0,0,0,.20);
+      white-space:nowrap;
+    }
+    .ctaSmall strong{color:var(--text)}
+    .hero{
+      padding:42px 0 26px;
+      position:relative;
+      overflow:hidden;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .heroCard{
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(700px 360px at 10% 0%, rgba(125,211,252,.22), transparent 60%),
+        radial-gradient(700px 360px at 80% 30%, rgba(167,139,250,.20), transparent 65%),
+        linear-gradient(180deg, rgba(16,31,61,.72), rgba(10,18,36,.78));
+      box-shadow:var(--shadow);
+      padding:26px;
+      position:relative;
+      min-height:320px;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(18px 18px at 20% 20%, rgba(255,255,255,.12), transparent 60%),
+        radial-gradient(18px 18px at 80% 40%, rgba(255,255,255,.10), transparent 60%),
+        radial-gradient(18px 18px at 55% 75%, rgba(255,255,255,.08), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+      filter: blur(.2px);
+    }
+    .heroContent{position:relative}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:13px;
+      color:rgba(233,238,252,.86);
+      padding:7px 11px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(7,11,20,.30);
+      margin-bottom:14px;
+    }
+    h1{
+      margin:0 0 10px;
+      font-size:40px;
+      line-height:1.1;
+      letter-spacing:-.6px;
+    }
+    .lead{
+      margin:0 0 18px;
+      color:rgba(233,238,252,.88);
+      font-size:16px;
+      max-width:62ch;
+    }
+    .heroActions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(16,31,61,.65);
+      color:var(--text);
+      font-weight:650;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(16,31,61,.80); border-color: rgba(255,255,255,.20); text-decoration:none}
+    .btn:focus{outline:none; box-shadow: var(--focus)}
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(125,211,252,.92), rgba(167,139,250,.92));
+      border-color: rgba(255,255,255,.24);
+      color:#07101f;
+      box-shadow: 0 16px 38px rgba(125,211,252,.18);
+    }
+    .btnPrimary:hover{background: linear-gradient(135deg, rgba(125,211,252,1), rgba(167,139,250,1))}
+    .heroSide{
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        linear-gradient(180deg, rgba(15,26,51,.78), rgba(10,18,36,.78));
+      box-shadow:var(--shadow);
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+      min-height:320px;
+    }
+    .quick{
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(7,11,20,.30);
+      padding:14px;
+    }
+    .quick h3{margin:0 0 6px; font-size:15px}
+    .quick p{margin:0; color:var(--muted); font-size:14px}
+    .divider{
+      height:1px;
+      background: var(--line);
+      margin:16px 0;
+    }
+    .pillRow{
+      display:flex; flex-wrap:wrap; gap:8px;
+      margin-top:12px;
+    }
+    .pill{
+      font-size:12px;
+      color:rgba(233,238,252,.90);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(16,31,61,.42);
+    }
+
+    section{padding:26px 0}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:14px; flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    h2{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.2px;
+    }
+    .sub{
+      margin:6px 0 0;
+      color:var(--muted);
+      max-width:78ch;
+      font-size:15px;
+    }
+
+    .grid2{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .card{
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(15,26,51,.78), rgba(10,18,36,.78));
+      box-shadow: 0 14px 34px rgba(0,0,0,.28);
+      padding:18px;
+    }
+    .card h3{margin:0 0 8px; font-size:18px}
+    .card p{margin:0; color:var(--muted)}
+
+    .services{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+    }
+    .service{
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(520px 220px at 20% 0%, rgba(125,211,252,.12), transparent 60%),
+        linear-gradient(180deg, rgba(15,26,51,.80), rgba(10,18,36,.82));
+      box-shadow: 0 16px 44px rgba(0,0,0,.30);
+      padding:18px;
+    }
+    .serviceHead{
+      display:flex; align-items:flex-start; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+      margin-bottom:8px;
+    }
+    .serviceHead h3{margin:0; font-size:20px}
+    .tag{
+      font-size:12px;
+      color:rgba(233,238,252,.90);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(7,11,20,.25);
+      white-space:nowrap;
+    }
+    .service p{color:rgba(233,238,252,.86); margin:10px 0 0}
+    .service p strong{color:var(--text)}
+    .service .serviceLink{
+      margin-top:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-weight:650;
+    }
+
+    .whyGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .why{
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(16,31,61,.50);
+      padding:16px;
+    }
+    .why h3{margin:0 0 6px; font-size:16px}
+    .why p{margin:0; color:var(--muted); font-size:14px}
+
+    .locations{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+    }
+    .loc{
+      border-radius:var(--radius);
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(16,31,61,.58), rgba(10,18,36,.74));
+      padding:16px;
+    }
+    .loc a{font-weight:750}
+    .loc p{margin:8px 0 0; color:var(--muted); font-size:14px}
+
+    .mapCard{
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(10,18,36,.72);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .mapTop{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .mapTop strong{letter-spacing:.2px}
+    .mapFrame{
+      width:100%;
+      height:420px;
+      border:0;
+      display:block;
+      background: rgba(0,0,0,.20);
+    }
+
+    .cta{
+      border-radius:var(--radius2);
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(760px 360px at 20% 0%, rgba(125,211,252,.22), transparent 60%),
+        radial-gradient(760px 360px at 85% 40%, rgba(167,139,250,.22), transparent 65%),
+        linear-gradient(180deg, rgba(16,31,61,.76), rgba(10,18,36,.82));
+      box-shadow: var(--shadow);
+      padding:20px;
+    }
+    .ctaGrid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:start;
+    }
+    .cta h2{margin:0 0 6px}
+    .cta p{margin:0; color:rgba(233,238,252,.88)}
+    .ctaPanel{
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(7,11,20,.26);
+      padding:16px;
+    }
+    .ctaPanel ul{margin:10px 0 0; padding-left:18px; color:var(--muted)}
+    .ctaPanel li{margin:6px 0}
+
+    .trustPanel{
+      margin-top:14px;
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(7,11,20,.22);
+      padding:14px;
+    }
+    .trustPanel h3{margin:0 0 8px; font-size:16px}
+    .trustLinks{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+      margin-top:10px;
+    }
+    .trustLink{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(16,31,61,.42);
+      color:rgba(233,238,252,.92);
+      font-weight:650;
+    }
+    .trustLink span{color:var(--muted); font-weight:600; font-size:13px}
+    .trustLink:hover{background: rgba(16,31,61,.62); text-decoration:none}
+
+    footer{
+      padding:18px 0 30px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .footRow{
+      border-top:1px solid var(--line);
+      padding-top:14px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .footLinks{display:flex; gap:12px; flex-wrap:wrap}
+    .footLinks a{color:var(--muted)}
+    .footLinks a:hover{color:var(--text); text-decoration:none}
+
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr}
+      h1{font-size:34px}
+      .grid2{grid-template-columns: 1fr}
+      .whyGrid{grid-template-columns: 1fr}
+      .locations{grid-template-columns: 1fr}
+      .ctaGrid{grid-template-columns: 1fr}
+      .trustLinks{grid-template-columns: 1fr}
+      .mapFrame{height:360px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav" aria-label="Top navigation">
+        <div class="brand">
+          <div class="badge" aria-hidden="true"></div>
+          <div>Bay Restoration LLC</div>
+        </div>
+
+        <div class="navlinks" aria-label="Page links">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#why">Why us</a>
+          <a href="#locations">Locations</a>
+          <a href="#map">Map</a>
+          <a href="#cta">Get started</a>
+        </div>
+
+        <a class="ctaSmall" href="https://bayrestorationsct.com/contact-us/" aria-label="Contact Bay Restoration LLC">
+          <span aria-hidden="true">📞</span>
+          <strong>Contact us</strong>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <div class="heroContent">
+            <div class="kicker">
+              <span aria-hidden="true">🏠</span>
+              Home upgrades built to last
+            </div>
+            <h1>Strong, clean, and reliable work for the parts of your home that matter most</h1>
+            <p class="lead">
+              When a roof leak starts, siding begins to warp, or your driveway breaks down, you do not want guesswork.
+              You want clear options, honest answers, and a finished result that feels solid every day. Bay Restoration LLC helps homeowners
+              protect and improve their homes with practical craftsmanship, clear communication, and a focus on long term value.
+              If you want to see real examples first, take a quick look at our <a href="https://bayrestorationsct.com/gallery/">gallery</a>,
+              then reach out through our <a href="https://bayrestorationsct.com/contact-us/">contact page</a> when you are ready.
+            </p>
+
+            <div class="heroActions">
+              <a class="btn btnPrimary" href="#services">Explore services</a>
+              <a class="btn" href="https://bayrestorationsct.com/about-us/">Meet the team</a>
+              <a class="btn" href="https://bayrestorationsct.com/contact-us/">Request an estimate</a>
+            </div>
+
+            <div class="pillRow" aria-label="Highlights">
+              <span class="pill">Exterior protection</span>
+              <span class="pill">Remodeling upgrades</span>
+              <span class="pill">Clear project planning</span>
+              <span class="pill">Clean finishes</span>
+              <span class="pill">Simple guidance</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="heroSide" aria-label="Quick facts">
+          <div class="quick">
+            <h3>What you can expect</h3>
+            <p>
+              A simple plan, straightforward timelines, and guidance you can understand. We focus on doing the work right
+              so you feel confident in the result.
+            </p>
+            <div class="divider"></div>
+            <p>
+              Many homeowners call after they have been burned by rushed repairs. Our goal is to bring calm back into the project,
+              from the first conversation to the final walk through.
+            </p>
+          </div>
+
+          <div class="quick">
+            <h3>Best fit for</h3>
+            <p>
+              Homeowners who care about lasting durability, clean details, and a team that explains the why behind each recommendation.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>About this website</h2>
+            <p class="sub">
+              This site is built to help you quickly understand what we do, what problems we solve, and how to choose the right next step for your home.
+              You will find clear service explanations, practical examples, and direct links to the pages that match your project, including our
+              <a href="https://bayrestorationsct.com/about-us/">About Us</a> and <a href="https://bayrestorationsct.com/contact-us/">Contact Us</a> pages.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3>Clear answers, not pressure</h3>
+            <p>
+              A good home project starts with clarity. When you read through this site, you should be able to tell what a service includes,
+              what it does not include, and how to prepare. If something is uncertain, we explain the tradeoffs so you can make a smart decision.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Helpful guidance you can use right away</h3>
+            <p>
+              Even before you call, you can learn what to look for, what questions to ask, and what choices impact durability the most.
+              We keep the language simple so you can share it with family, compare options, and feel confident about the plan.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>About our services</h2>
+            <p class="sub">
+              Many homes need more than one fix at a time. A roof issue can lead to interior damage. Old windows can raise energy bills.
+              Worn siding can let moisture reach the wall. We offer a focused set of services that cover the most common problems homeowners face,
+              and we approach each job with the same goal: build it to last and keep it easy to maintain.
+              For a fast overview, start on the <a href="https://bayrestorationsct.com/">homepage</a>, then jump into the service that matches your needs.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>How we approach every project</h3>
+          <p>
+            We start by understanding your real problem, not just the symptom. For example, a stain on a ceiling may look like a small leak,
+            but the cause could be flashing, clogged drainage, or damaged shingles. The same goes for remodeling and exterior work.
+            When we find the root cause, you spend money on the right fix, not the same repair again and again.
+            We also keep the process simple: a clear scope, a clean work area, and updates you can follow without chasing anyone down.
+          </p>
+        </div>
+
+        <div class="services" aria-label="All services" style="margin-top:16px">
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Asphalt Paving</h3>
+              <span class="tag">Driveways and surface durability</span>
+            </div>
+            <p>
+              Asphalt work is one of those projects that looks easy from far away, but it only performs well when the base, grading, and finishing are done right.
+              If your driveway has deep cracks, puddles that never dry, or edges that crumble, the surface is usually telling you something about what is happening below.
+              We look at drainage first, because water is what breaks asphalt down faster than anything else. If the grade sends water toward the home, we plan a better flow.
+              If the base is soft or uneven, we correct it so the new asphalt has real support.
+            </p>
+            <p>
+              A strong result also depends on the finish. Clean edges, correct thickness, and proper compaction are what help the surface handle daily use.
+              Think about trash trucks, delivery vans, and winter weather. A quick skim coat might look fresh for a short time, but it will not hold up if the foundation is weak.
+              We aim for a driveway you can trust, not one you have to worry about next season.
+            </p>
+            <p>
+              If you are planning other exterior work, asphalt timing matters too. It is often smarter to schedule heavy work first, then pave after the traffic is done.
+              That way you protect the finished surface and keep your project moving smoothly.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/asphalt-paving/">Learn more about Asphalt Paving</a>
+          </article>
+
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Decks</h3>
+              <span class="tag">Outdoor space that feels safe</span>
+            </div>
+            <p>
+              A deck should feel like a natural extension of your home, not a wobbly platform you avoid using.
+              Many deck problems start with the frame and the support points. If posts are set wrong, if fasteners are mismatched, or if water can sit on surfaces,
+              the deck may look fine for a while but weaken over time. We focus on structure first, then finish details that make the space feel comfortable and easy to use.
+            </p>
+            <p>
+              Homeowners often ask what matters most: boards, railing, or layout. The honest answer is all three, but structure leads the list.
+              Once the frame is right, you can choose materials that fit your lifestyle. Some families want low maintenance boards for busy schedules.
+              Others prefer a classic look and are fine with regular care. We help you pick what matches how you actually live, not what looks good in a single photo.
+            </p>
+            <p>
+              A good deck also supports real moments. Morning coffee, kids playing, a quiet night outside, and a place for friends to gather.
+              We build with safety in mind, including secure railings, steady stairs, and clean edges that help the space feel finished and welcoming.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/decks/">Explore our Deck services</a>
+          </article>
+
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Siding Contractor</h3>
+              <span class="tag">Weather protection and curb appeal</span>
+            </div>
+            <p>
+              Siding is more than looks. It is your home’s outer shield. When siding is cracked, loose, or poorly sealed, moisture can reach the wall system,
+              and that is when bigger problems can start. You might notice paint peeling, drafts near outlets, or spots that feel damp after rain.
+              Those are warning signs that the exterior barrier is not doing its job.
+            </p>
+            <p>
+              As your siding contractor, we focus on protection first. That includes proper flashing, correct sealing, and the details around corners, windows, and doors.
+              These areas are where water tries to sneak in. We also think about ventilation and how the wall breathes, because trapped moisture can be as harmful as rain.
+              When the system is built correctly, the home stays drier, more stable, and easier to heat and cool.
+            </p>
+            <p>
+              Good siding also changes how a home feels from the street. Clean lines and consistent finishes can make a property look newer and more cared for.
+              It is a smart improvement when you want better comfort now and stronger value long term.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/siding-contractor/">See details for Siding Contractor work</a>
+          </article>
+
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Home Additions</h3>
+              <span class="tag">More space without leaving home</span>
+            </div>
+            <p>
+              A home addition is not just about adding square footage. It is about solving a real daily problem.
+              Maybe your family needs an extra bedroom, a bigger kitchen flow, a quiet office, or a better layout for aging parents.
+              The best additions feel like they were always part of the house, both in function and in appearance.
+            </p>
+            <p>
+              We start by talking through how you use your home right now. Where do things feel tight. What spaces are underused.
+              Then we shape the plan around the structure, the roofline, and the way the house handles weather.
+              When an addition is done without a clear plan, you can end up with awkward transitions, uneven floors, or rooms that feel disconnected.
+              Our goal is to create a space that blends naturally, so it feels comfortable and practical from day one.
+            </p>
+            <p>
+              We also keep the process straightforward. We help you understand the timeline, the major decisions, and what will impact the budget the most.
+              That way you can choose finishes and layouts with confidence, not stress.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/home-additions/">Learn about Home Additions</a>
+          </article>
+
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Window Replacement</h3>
+              <span class="tag">Comfort, quiet, and efficiency</span>
+            </div>
+            <p>
+              Windows are one of the most important comfort features in a home, but many people do not notice them until something goes wrong.
+              Drafts, fog between panes, hard to open frames, or rooms that feel hotter and colder than they should can all point to windows that are no longer doing their job.
+              Replacing windows is not just about new glass. It is about restoring control: indoor temperature, noise, and how the home feels day to day.
+            </p>
+            <p>
+              We help homeowners choose replacements that match the home and the goals. Some want better energy performance to lower monthly costs.
+              Others want stronger security, smoother operation, or fewer outside sounds. We also pay attention to installation, because even a great window can fail if it is installed poorly.
+              Proper sealing and clean trim work help the finished result look sharp and perform the way it should.
+            </p>
+            <p>
+              A practical example: if a bedroom always feels chilly, replacing old windows can make that room feel usable again in winter.
+              It is a change you feel every day, not just on paper.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/window-replacement/">View Window Replacement options</a>
+          </article>
+
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Bathroom Remodeling</h3>
+              <span class="tag">Daily comfort and clean function</span>
+            </div>
+            <p>
+              A bathroom remodel should make mornings easier and nights calmer. Many bathrooms fail in quiet ways: poor lighting, bad layout,
+              surfaces that never feel clean, or moisture issues that keep returning. We focus on building a bathroom that works better, feels safer, and holds up to daily use.
+            </p>
+            <p>
+              We talk through the problems you deal with now. Is the shower too small. Is storage missing. Do you have slippery flooring.
+              Is the ventilation weak. From there we plan improvements that match your lifestyle. For some homeowners, that means a simpler layout and better storage.
+              For others, it means a more comfortable shower, better fixtures, and a space that feels updated without being hard to maintain.
+            </p>
+            <p>
+              Moisture control is a key part of trust. We pay attention to sealing, proper surfaces, and details that prevent water from reaching places it should not.
+              A bathroom should feel clean and solid for years, not just right after the last day of the job.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/bathroom-remodeling/">See Bathroom Remodeling details</a>
+          </article>
+
+          <article class="service">
+            <div class="serviceHead">
+              <h3>Kitchen Remodeling</h3>
+              <span class="tag">Better flow for real life</span>
+            </div>
+            <p>
+              A kitchen is where life happens. Meals, homework, conversations, and everyday routines.
+              Remodeling a kitchen is one of the best ways to improve how your home functions, but it works best when the plan is built around the way you actually use the space.
+              We look at layout, storage, and movement first. If the kitchen feels crowded, the fix is often in the flow, not just in new cabinets.
+            </p>
+            <p>
+              We help homeowners make smart choices that hold up over time. Surfaces should be easy to clean. Storage should match the real items you use.
+              Lighting should support cooking and family time. And the finished result should feel like it fits the home, not like a random design that looks good online only.
+              A practical example: adding better storage and a cleaner work area can make cooking faster and reduce daily stress.
+            </p>
+            <p>
+              We also respect the fact that a kitchen remodel affects the whole home. We keep work areas organized, protect surfaces, and communicate clearly so you can plan around the project.
+              The goal is a kitchen that feels more comfortable, more useful, and more enjoyable every single day.
+            </p>
+            <a class="serviceLink" href="https://bayrestorationsct.com/kitchen-remodeling/">Explore Kitchen Remodeling</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Why we are the best fit for your project</h2>
+            <p class="sub">
+              You should not have to guess if a contractor will show up, explain the work, or finish strong.
+              We focus on the parts of the process that build real trust: clear planning, clean execution, and results that hold up.
+            </p>
+          </div>
+        </div>
+
+        <div class="whyGrid" aria-label="Why choose us">
+          <div class="why">
+            <h3>We explain the work in plain language</h3>
+            <p>
+              You get clear options, honest tradeoffs, and a plan you can understand without any confusion.
+            </p>
+          </div>
+          <div class="why">
+            <h3>We aim for long term durability</h3>
+            <p>
+              We focus on strong foundations, correct sealing, and clean details that help your project last.
+            </p>
+          </div>
+          <div class="why">
+            <h3>We treat your home with care</h3>
+            <p>
+              Clean work areas, respectful crews, and a finished result that feels like it belongs in your home.
+            </p>
+          </div>
+          <div class="why">
+            <h3>We plan around real life</h3>
+            <p>
+              From scheduling to staging, we keep the project practical so your household can function during the work.
+            </p>
+          </div>
+          <div class="why">
+            <h3>We handle details that prevent repeat issues</h3>
+            <p>
+              Water control, proper flashing, tight installs, and smart materials choices help avoid the same problem returning.
+            </p>
+          </div>
+          <div class="why">
+            <h3>We build confidence, not stress</h3>
+            <p>
+              The goal is a smooth experience from the first call to the final walk through, with no surprises.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="locations">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Our locations</h2>
+            <p class="sub">
+              We serve Milford and nearby communities across Connecticut. Click a city below to view local details and service info.
+            </p>
+          </div>
+        </div>
+
+        <div class="locations" aria-label="Service areas">
+          <div class="loc">
+            <a href="https://bayrestorationsct.com/">Milford, CT</a>
+            <p>
+              Our home base area with fast response, clear guidance, and a strong focus on exterior protection and home improvements.
+            </p>
+          </div>
+
+          <div class="loc">
+            <a href="https://bayrestorationsct.com/orange-ct/">Orange, CT</a>
+            <p>
+              Local roofing support and home protection work designed to keep families safe and comfortable through every season.
+            </p>
+          </div>
+
+          <div class="loc">
+            <a href="https://bayrestorationsct.com/easton-ct/">Easton, CT</a>
+            <p>
+              Reliable service for homeowners who want durable results, clear communication, and work that holds up long term.
+            </p>
+          </div>
+
+          <div class="loc">
+            <a href="https://bayrestorationsct.com/bridgeport-ct/">Bridgeport, CT</a>
+            <p>
+              Skilled help for repairs and improvements with a focus on protection, safety, and practical upgrades that add value.
+            </p>
+          </div>
+
+          <div class="loc">
+            <a href="https://bayrestorationsct.com/fairfield-ct/">Fairfield, CT</a>
+            <p>
+              Roofing support and project guidance that helps homeowners feel confident, from inspection to final completion.
+            </p>
+          </div>
+
+          <div class="loc">
+            <a href="https://bayrestorationsct.com/contact-us/">Nearby areas</a>
+            <p>
+              If you do not see your city listed, contact us and we will confirm availability and the best next step.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map">
+      <div class="wrap">
+        <div class="sectionTitle">
+          <div>
+            <h2>Our map</h2>
+            <p class="sub">
+              Use the map below to find Bay Restorations LLC and plan your visit or service request.
+            </p>
+          </div>
+        </div>
+
+        <div class="mapCard">
+          <div class="mapTop">
+            <strong>Bay Restorations LLC</strong>
+            <a href="https://bayrestorationsct.com/contact-us/">Go to contact page</a>
+          </div>
+
+          <iframe
+            class="mapFrame"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3000.828224257307!2d-73.0304274!3d41.2255137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e875ec45643abb%3A0x8d9d41756ba3183!2sBay%20Restorations%20LLC!5e0!3m2!1sen!2s!4v1766041690439!5m2!1sen!2s"
+            width="600"
+            height="450"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Bay Restorations LLC map"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta">
+      <div class="wrap">
+        <div class="cta">
+          <div class="ctaGrid">
+            <div>
+              <h2>Ready to plan your project with less stress</h2>
+              <p>
+                If you want a clear estimate, honest recommendations, and results built for real life, reach out today.
+                Tell us what you are dealing with, and we will help you choose the right next step. If you want to learn more about how we work,
+                the <a href="https://bayrestorationsct.com/about-us/">About Us</a> page is a good place to start.
+              </p>
+
+              <div class="heroActions" style="margin-top:14px">
+                <a class="btn btnPrimary" href="https://bayrestorationsct.com/contact-us/">Request an estimate</a>
+                <a class="btn" href="https://bayrestorationsct.com/">Visit the homepage</a>
+                <a class="btn" href="https://bayrestorationsct.com/gallery/">View the gallery</a>
+              </div>
+
+              <div class="trustPanel" aria-label="Business profiles">
+                <h3>Find us on trusted platforms</h3>
+                <p style="margin:0; color:var(--muted); font-size:14px">
+                  If you prefer to check listings and reviews first, you can use the links below. Many homeowners like to compare a few sources before booking.
+                </p>
+
+                <div class="trustLinks" role="list" aria-label="Profile links">
+                  <a class="trustLink" role="listitem" href="https://share.google/wjDQLDi9po5tKclFs" target="_blank" rel="noopener">
+                    Google Business Profile <span>Open</span>
+                  </a>
+                  <a class="trustLink" role="listitem" href="https://www.facebook.com/p/Bay-Restoration-Llc-100083179368592/" target="_blank" rel="noopener">
+                    Facebook <span>Open</span>
+                  </a>
+                  <a class="trustLink" role="listitem" href="https://www.yelp.com/biz/bay-restorations-milford" target="_blank" rel="noopener">
+                    Yelp <span>Open</span>
+                  </a>
+                  <a class="trustLink" role="listitem" href="https://www.instagram.com/allenconstruction.99/" target="_blank" rel="noopener">
+                    Instagram <span>Open</span>
+                  </a>
+                  <a class="trustLink" role="listitem" href="https://www.mapquest.com/us/connecticut/bay-restorations-467517374" target="_blank" rel="noopener">
+                    MapQuest <span>Open</span>
+                  </a>
+                  <a class="trustLink" role="listitem" href="https://local.yahoo.com/info-231514010-bay-restoration-milford/" target="_blank" rel="noopener">
+                    Yahoo Local <span>Open</span>
+                  </a>
+                  <a class="trustLink" role="listitem" href="https://www.bbb.org/us/ct/milford/profile/roofing-contractors/bay-restoration-llc-0111-110088958" target="_blank" rel="noopener">
+                    BBB <span>Open</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="ctaPanel">
+              <strong>Quick checklist before you contact us</strong>
+              <ul>
+                <li>Share your address or nearest city so we can confirm coverage</li>
+                <li>Tell us what you see, leaks, cracks, drafts, or worn surfaces</li>
+                <li>Let us know your timeline so we can plan the best schedule</li>
+                <li>Photos help, but a simple description is enough to start</li>
+              </ul>
+
+              <div style="margin-top:12px; color:var(--muted); font-size:14px">
+                Need a fast route to the right service page? Here are direct links for
+                <a href="https://bayrestorationsct.com/asphalt-paving/">asphalt paving</a>,
+                <a href="https://bayrestorationsct.com/decks/">decks</a>, and
+                <a href="https://bayrestorationsct.com/kitchen-remodeling/">kitchen remodeling</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <div class="footRow">
+            <div>
+              Copyright 2026 All right reserved
+            </div>
+            <div class="footLinks" aria-label="Footer links">
+              <a href="https://bayrestorationsct.com/">Homepage</a>
+              <a href="https://bayrestorationsct.com/about-us/">About</a>
+              <a href="https://bayrestorationsct.com/gallery/">Gallery</a>
+              <a href="https://bayrestorationsct.com/contact-us/">Contact</a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var id = a.getAttribute('href');
+        var el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
